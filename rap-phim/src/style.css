@@ -1,0 +1,20 @@
+:root { --dem: #0b0705; --nga: #f3e6cf; --nga-mo: #cbb798; --dong: #d9a65a; --muc: #1c1009; --hien: "Big Shoulders Display Variable", "Arial Narrow", sans-serif; --than: "Barlow", system-ui, sans-serif; --le: clamp(20px, 4.5vw, 64px); --em: cubic-bezier(.16, 1, .3, 1); }
+* { box-sizing: border-box; margin: 0 }
+html, body { height: 100%; overflow: clip; background: var(--dem); color: var(--nga); font: 400 1.0625rem/1.55 var(--than) }
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab } canvas:active { cursor: grabbing }
+main { position: fixed; left: var(--le); right: var(--le); bottom: max(clamp(28px, 6vh, 64px), env(safe-area-inset-bottom)); max-width: 35rem; transition: opacity .7s linear, visibility 0s .7s }
+main::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(to top, rgb(11 7 5 / .86), rgb(11 7 5 / .45) 34%, transparent 62%) }
+main.an { opacity: 0; visibility: hidden }
+h1 { font: 620 clamp(3.3rem, 8.6vw, 7.2rem)/1.08 var(--hien); letter-spacing: -.012em; text-wrap: balance; text-shadow: 0 2px 28px rgb(0 0 0 / .5) }
+#dan { margin: .7rem 0 1.5rem; max-width: 27rem; font-size: 1.1875rem }
+.hang { display: flex; flex-wrap: wrap; gap: 10px }
+button { min-height: 46px; padding: 0 1.25rem; border: 1px solid transparent; border-radius: 3px; font: 600 1rem/1 var(--than); cursor: pointer; transition: background-color .16s, border-color .16s, transform .16s var(--em) }
+button:active { transform: scale(.975) } button:focus-visible { outline: 3px solid var(--nga); outline-offset: 3px }
+.chinh { background: var(--dong); color: var(--muc) } .chinh:hover { background: #e8bb74 }
+.phu { background: rgb(20 12 8 / .62); color: var(--nga); border-color: rgb(243 230 207 / .42) } .phu:hover { background: rgb(52 32 20 / .8); border-color: var(--nga) }
+button:disabled { opacity: .5; cursor: progress } [hidden] { display: none !important }
+.nho { font-size: .9375rem; color: var(--nga-mo) } #tt { margin-top: 1rem; min-height: 1.5em; font-variant-numeric: tabular-nums }
+#dk { position: fixed; right: var(--le); left: var(--le); bottom: max(24px, env(safe-area-inset-bottom)); display: flex; align-items: center; justify-content: flex-end; gap: 18px; flex-wrap: wrap; transition: opacity .5s; pointer-events: none } #dk button { pointer-events: auto } #dk.an:not(:focus-within) { opacity: 0 } #dk.an:not(:focus-within) button { pointer-events: none }
+#goi { margin-right: auto; text-shadow: 0 1px 8px #000; transition: opacity .8s } #goi.an { opacity: 0 }
+@media (max-width: 560px) { #dan { font-size: 1.0625rem } #dk { gap: 10px } #dk button { padding: 0 .95rem; font-size: .9375rem } }
+@media (prefers-reduced-motion: reduce) { * { transition-duration: .01ms !important } }

@@ -1,0 +1,29 @@
+# Rạp phim thay tạm cây thông: container này nhận tên "noel-web" và "web" mà hai đường hầm Cloudflare đang trỏ tới.
+#   Bật rạp phim:     (cd ../noel && docker compose stop web) && docker compose up -d
+#   Trả lại cây thông: docker compose down && (cd ../noel && docker compose start web)
+#   Sửa trang xong:   npm run build && docker compose restart
+# Đừng để hai bên chạy cùng lúc: khách sẽ lúc thấy trang này lúc thấy trang kia.
+name: rap-phim
+services:
+  rap:
+    image: node:24-bookworm-slim
+    container_name: rap-phim-web
+    init: true
+    restart: unless-stopped
+    user: "40669:40669"
+    working_dir: /app
+    command: node server.mjs
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 512m
+    volumes:
+      - ./server.mjs:/app/server.mjs:ro
+      - ./dist:/app/dist:ro
+    networks:
+      game: { aliases: [noel-web] }
+      noel: { aliases: [web] }
+    logging: { driver: json-file, options: { max-size: "5m", max-file: "2" } }
+networks:
+  game: { name: efo_default, external: true }
+  noel: { name: noel_default, external: true }

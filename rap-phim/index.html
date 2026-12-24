@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0705"><meta name="description" content="Bước vào một rạp phim nhỏ, tìm ghế của bạn, ngồi xuống và đợi đèn tắt.">
+<title>Còn một ghế trống</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23140b08'/%3E%3Cpath d='M4 4h24v3H4z' fill='%23c79a55'/%3E%3Cpath d='M5 7h9q-1 11-6 20H5zM27 7h-9q1 11 6 20h3z' fill='%238e1a1e'/%3E%3C/svg%3E">
+</head>
+<body>
+<canvas id="canh" aria-label="Góc nhìn của bạn trong rạp phim"></canvas>
+<main id="mo">
+  <h1 id="tua">Còn một ghế trống</h1>
+  <p id="dan">Phim sắp chiếu. Đi qua cánh cửa, tìm ghế F6 rồi ngồi xuống.</p>
+  <div class="hang"><button id="vao" class="chinh" disabled>Vào rạp</button><button id="ngoi" class="phu" disabled>Ngồi luôn vào ghế</button></div>
+  <p id="tt" class="nho" role="status">Đang bật đèn</p>
+</main>
+<div id="dk" hidden>
+  <p id="goi" class="nho">Kéo để nhìn quanh</p>
+  <div class="hang"><button id="nhanh" class="phu">Tới ghế ngồi</button><button id="chon" class="phu" hidden>Chọn phim trên máy</button><button id="lai" class="phu" hidden>Xem lại từ cửa</button><button id="tieng" class="phu" aria-pressed="true">Tắt tiếng</button></div>
+</div>
+<input id="tep" type="file" accept="video/*" hidden aria-label="Chọn phim trên máy">
+<noscript><p class="nho">Trang này dựng rạp phim bằng JavaScript. Hãy bật JavaScript để bước vào.</p></noscript>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

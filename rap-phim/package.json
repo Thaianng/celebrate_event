@@ -1,0 +1,1 @@
+{"name":"rap-phim","private":true,"type":"module","scripts":{"dev":"vite --host","build":"vite build","preview":"vite preview --host"},"dependencies":{"@fontsource-variable/big-shoulders-display":"^5.3.1","@fontsource/barlow":"^5.3.1","three":"0.187.0"},"devDependencies":{"vite":"8.4.5"}}
