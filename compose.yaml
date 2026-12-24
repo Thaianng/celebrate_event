@@ -1,0 +1,42 @@
+# Cây thông chung: trang + kho thiệp, ra internet qua Cloudflare Tunnel (không mở cổng nào của máy ra ngoài).
+#   Bật:            docker compose up -d
+#   Xem link:       docker compose logs tunnel | grep -o 'https://.*trycloudflare.com' | tail -1
+#   Liệt kê thiệp:  docker compose exec web node server/server.mjs ds
+#   Gỡ một tấm:     docker compose exec web node server/server.mjs xoa <mã>
+#   Tắt:            docker compose down        (thiệp vẫn còn trong data/cay.json)
+# Sửa trang xong: npm run build rồi "docker compose restart web". Đừng khởi động lại "tunnel": link tạm sẽ đổi.
+name: noel
+services:
+  web:
+    image: node:24-bookworm-slim
+    container_name: noel-web
+    init: true
+    restart: unless-stopped
+    user: "40669:40669"
+    working_dir: /app
+    command: node server/server.mjs
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 512m
+    volumes:
+      - ./server:/app/server:ro
+      - ./dist:/app/dist:ro
+      - ./data:/app/data
+    ports:
+      - "127.0.0.1:4400:4400"
+    networks: [default, game] # "game": để tunnel có tên miền riêng của game trỏ tới http://noel-web:4400
+    logging: &log
+      driver: json-file
+      options: { max-size: "5m", max-file: "2" }
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    container_name: noel-tunnel
+    command: tunnel --no-autoupdate --url http://web:4400
+    restart: unless-stopped
+    depends_on: [web]
+    logging: *log
+networks:
+  game:
+    name: efo_default # mạng Docker của ~/Escape-from-OT, phải có sẵn trước khi bật
+    external: true

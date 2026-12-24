@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Giáng sinh an lành</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="Có người gửi bạn một cây thông đang chờ thắp sáng. Cắm điện, rồi treo thêm tấm thiệp của bạn.">
+<meta property="og:title" content="Cắm điện giúp cây thông này nhé">
+<meta property="og:description" content="Có người gửi bạn một cây thông đang chờ thắp sáng. Cắm điện, rồi treo thêm tấm thiệp của bạn.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23e5322d' d='m16 2 4.1 8.9 9.7 1.1-7.200 6.600 2 9.600L16 23.400 7.400 28.200l2-9.600L2.200 12l9.700-1.100z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1.200-4.800L16.500 3.900a2 2 0 0 1 2.800 0l.8.8a2 2 0 0 1 0 2.800L8.800 18.800 4 20zM14.500 6l3.500 3.500"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.700 0l3.100-3.100a4 4 0 0 0-5.700-5.700L12 6.300M14 10a4 4 0 0 0-5.700 0l-3.100 3.100a4 4 0 0 0 5.700 5.700l1.100-1.100"/></symbol>
+    <symbol id="i-read" viewBox="0 0 24 24"><path d="M3.500 6.500h17v11h-17zM3.500 7l8.500 6 8.500-6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="M14.500 5.500L8 12l6.500 6.500"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M9.500 5.500L16 12l-6.500 6.500"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M8.500 4.500L4 9l4.500 4.500M4 9h10a5.500 5.500 0 0 1 0 11h-4"/></symbol>
+    <symbol id="i-bin" viewBox="0 0 24 24"><path d="M4.500 7h15M9.500 7V4.500h5V7M6.500 7l.9 12.500h9.200L17.500 7M10.300 10.500v5.500M13.700 10.500v5.500"/></symbol>
+    <symbol id="i-on" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/></symbol>
+    <symbol id="i-off" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM16 9.500l5 5M21 9.500l-5 5"/></symbol>
+  </defs>
+</svg>
+
+<canvas id="gl" aria-label="Khung cảnh cây thông Noel ba chiều"></canvas>
+<div id="veil"></div>
+
+<main>
+  <section id="intro">
+    <p id="hint" role="status" class="on">Đang mang cây thông tới</p>
+    <button id="plugin" class="btn">Cắm điện</button>
+  </section>
+
+  <section id="home" inert>
+    <h1><span><b>Giáng sinh</b></span> <span><b>an lành</b></span></h1>
+    <p id="lead"></p>
+    <div class="row">
+      <button id="write" class="btn primary"><svg><use href="#i-pen"/></svg><span></span></button>
+      <button id="send" class="btn"><svg><use href="#i-link"/></svg><span>Gửi link</span></button>
+      <button id="read" class="btn"><svg><use href="#i-read"/></svg><span>Đọc thiệp</span></button>
+    </div>
+    <p id="tip" role="status">Kéo để xoay quanh cây, chạm vào thiệp để đọc.</p>
+  </section>
+
+  <section id="reader" inert aria-label="Đọc thiệp">
+    <button class="ico" id="prev" aria-label="Thiệp trước"><svg><use href="#i-prev"/></svg></button>
+    <p aria-live="polite"><strong id="who"></strong><span id="nth"></span><span id="say" class="sr"></span></p>
+    <button class="ico" id="next" aria-label="Thiệp sau"><svg><use href="#i-next"/></svg></button>
+    <button class="ico" id="back" aria-label="Quay lại cây thông"><svg><use href="#i-x"/></svg></button>
+  </section>
+</main>
+
+<button id="skip" class="btn" hidden>Bỏ qua</button>
+<button id="mute" class="ico" aria-label="Tắt tiếng"><svg><use href="#i-on"/></svg></button>
+
+<dialog id="writer" aria-labelledby="wt">
+  <form method="dialog">
+    <header><h2 id="wt">Viết thiệp của bạn</h2><button class="ico" value="x" aria-label="Đóng, giữ bản nháp"><svg><use href="#i-x"/></svg></button></header>
+    <div id="paper">
+      <canvas id="pad" width="960" height="640" aria-label="Mặt thiệp, dùng chuột hoặc ngón tay để viết"></canvas>
+      <textarea id="text" maxlength="140" aria-label="Lời chúc" spellcheck="false" tabindex="-1"></textarea>
+      <div id="shade" aria-hidden="true"><img src="/src/pen/shadow.webp" alt="" width="380" height="90"></div>
+    </div>
+    <p id="left" role="status"></p>
+    <div class="tools">
+      <fieldset class="seg"><legend class="sr">Cách viết</legend>
+        <label><input type="radio" name="mode" value="draw" checked><span>Viết tay</span></label><label><input type="radio" name="mode" value="type"><span>Gõ chữ</span></label></fieldset>
+      <fieldset class="dots" id="inks"><legend class="sr">Màu mực</legend></fieldset>
+      <div class="pair"><button type="button" class="ico" id="undo" aria-label="Bỏ nét vừa viết"><svg><use href="#i-undo"/></svg></button><button type="button" class="ico" id="clear" aria-label="Xoá hết để viết lại"><svg><use href="#i-bin"/></svg></button></div>
+      <fieldset class="dots" id="stocks"><legend class="sr">Mẫu thiệp</legend></fieldset>
+    </div>
+    <div class="sign"><label for="name">Ký tên</label><input id="name" maxlength="24" autocomplete="nickname" placeholder="Tên của bạn"><button type="button" id="hang" class="btn primary">Treo lên cây</button></div>
+  </form>
+  <div id="pen" aria-hidden="true"><img src="/src/pen/pen.webp" alt="" width="760" height="181"><i id="ink"></i></div>
+</dialog>
+
+<dialog id="share" aria-labelledby="st">
+  <form method="dialog">
+    <header><h2 id="st">Gửi cho người tiếp theo</h2><button class="ico" value="x" aria-label="Đóng"><svg><use href="#i-x"/></svg></button></header>
+    <p id="sinfo"></p>
+    <label class="sr" for="url">Link của cây</label><input id="url" readonly>
+    <div class="row"><button type="button" id="copy" class="btn primary"><svg><use href="#i-link"/></svg><span>Chép link</span></button><button type="button" id="native" class="btn" hidden>Mở ứng dụng khác</button></div>
+    <p class="fine" id="fine">Khi họ gửi lại link sau khi viết, hãy mở nó trên máy này: các thiệp sẽ tự gộp vào cây của bạn.</p>
+  </form>
+</dialog>
+<noscript><p class="nojs">Giáng sinh an lành! Hãy bật JavaScript để thắp sáng cây thông này.</p></noscript>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
